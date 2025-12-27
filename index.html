@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sharda Residency | 3 BHK Luxury Apartments Dhanbad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap');
+        .font-heading { font-family: 'Montserrat', sans-serif; }
+        body { font-family: 'Poppins', sans-serif; }
+        
+        .slider-container {
+            position: relative;
+            overflow: hidden;
+            width: 500px;
+        }
+        .slider-wrapper {
+            display: flex;
+            transition: transform 0.15s ease-in-out;
+        }
+        .slide {
+            min-width: 100%;
+            flex-shrink: 0;
+            height: 600px;
+            
+        }
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .dot.active {
+            background: #d97706;
+            width: 24px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-slate-900">
+
+    <div class="bg-slate-900 text-white py-2 px-6 text-xs md:text-sm flex flex-col md:flex-row justify-between items-center border-b border-amber-500">
+        <p>📍 Near JP Hospital, Kolakusma, Baliyapur Road, Dhanbad - 826001</p>
+        <p class="font-bold tracking-widest">📞 8877888777 | 8892461632 | 7766913611</p>
+    </div>
+
+    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 p-4 shadow-sm">
+        <div class="container mx-auto flex justify-between items-center">
+            <div>
+                <h1 class="font-heading text-xl md:text-2xl font-bold text-slate-800">SHARDA RESIDENCY</h1>
+                <p class="text-amber-600 text-[10px] font-bold uppercase tracking-widest">Maa Sharda and Sons</p>
+            </div>
+            <div class="hidden md:flex gap-4">
+                <span class="bg-green-100 text-green-700 px-3 py-1 rounded text-[10px] font-bold border border-green-200">RERA APPROVED</span>
+                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-[10px] font-bold border border-blue-200">CNT FREE</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="py-16 px-6 container mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+            <span class="bg-amber-100 text-amber-700 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Premium 3 BHK Units</span>
+            <h2 class="font-heading text-4xl md:text-6xl font-bold leading-tight mb-6 text-slate-900">
+                Premium Sapne, <br><span class="text-amber-600 italic text-3xl md:text-5xl">Daam Apne</span>
+            </h2>
+            <p class="text-slate-600 text-lg mb-8">
+                Discover spacious 3 BHK living at <strong>Kolakusma, Baliyapur Road</strong>. A perfect blend of comfort, style, and high-quality construction.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="tel:8892461632,8877888776" class="bg-slate-900 text-white px-8 py-4 rounded font-bold shadow-lg hover:bg-amber-600 transition">Call for Pricing</a>
+                <a href="https://maps.app.goo.gl/S4ftoFV2QNoxtEMx9?g_st=iw" class="border-2 border-slate-900 px-8 py-4 rounded font-bold hover:bg-slate-100 transition">View Location</a>
+            </div>
+        </div>
+        <div class="relative slider-container rounded-2xl shadow-2xl border-4 border-white overflow-hidden">
+            <div class="slider-wrapper" id="sliderWrapper">
+                <div class="slide">
+                    <img src="img1.jpeg" alt="Sharda Residency View 1" class="w-full h-full object-cover">
+                </div>
+                <div class="slide">
+                    <img src="img 2.jpeg" alt="Sharda Residency View 2" class="w-full h-full object-cover">
+                </div>
+                <div class="slide">
+                    <img src="img3.jpeg" alt="Sharda Residency View 3" class="w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+    </section>
+
+    <section id="location" class="bg-white py-20 border-t border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <h3 class="font-heading text-3xl font-bold">Project Details</h3>
+                    <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-amber-500">
+                        <p class="font-bold text-slate-800 uppercase text-xs tracking-widest mb-2">Primary Location</p>
+                        <p class="text-lg">Near JP Hospital, Kolakusma,</p>
+                        <p class="text-lg">Baliyapur Road, Dhanbad - 826001</p>
+                    </div>
+                    
+                    <div class="bg-slate-900 text-white p-6 rounded-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-amber-500 text-black px-3 py-1 text-[10px] font-bold">ANNOUNCEMENT</div>
+                        <p class="font-bold text-amber-500 uppercase text-xs tracking-widest mb-2">Upcoming Project</p>
+                        <p class="text-lg">Stay tuned for our next landmark development <br><strong>Near Asharfi Hospital, Dhanbad</strong>.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-6 border border-gray-100 rounded-xl text-center shadow-sm">
+                        <p class="text-3xl mb-2">🏠</p>
+                        <p class="font-bold">3 BHK</p>
+                        <p class="text-xs text-slate-500">Spacious Layouts</p>
+                    </div>
+                    <div class="p-6 border border-gray-100 rounded-xl text-center shadow-sm">
+                        <p class="text-3xl mb-2">📜</p>
+                        <p class="font-bold">RERA</p>
+                        <p class="text-xs text-slate-500">Government Approved</p>
+                    </div>
+                    <div class="p-6 border border-gray-100 rounded-xl text-center shadow-sm">
+                        <p class="text-3xl mb-2">🛡️</p>
+                        <p class="font-bold">CNT Free</p>
+                        <p class="text-xs text-slate-500">Hassle-free Title</p>
+                    </div>
+                    <div class="p-6 border border-gray-100 rounded-xl text-center shadow-sm">
+                        <p class="text-3xl mb-2">🏢</p>
+                        <p class="font-bold">Unit I & II</p>
+                        <p class="text-xs text-slate-500">Modern Architecture</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-500 py-10 text-center text-sm border-t border-slate-800">
+        <p class="mb-2">Developed by <strong>Maa Sharda and Sons</strong></p>
+        <p>Office: Shyam Sadan, Saket Vihar, Dhanbad</p>
+    </footer>
+
+    <script>
+        const sliderWrapper = document.getElementById('sliderWrapper');
+        const sliderDots = document.getElementById('sliderDots');
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+
+        // Create dots
+        slides.forEach((_, index) => {
+            const dot = document.createElement('div');
+            dot.className = `dot ${index === 0 ? 'active' : ''}`;
+            dot.onclick = () => goToSlide(index);
+            sliderDots.appendChild(dot);
+        });
+
+        function goToSlide(index) {
+            currentSlide = index;
+            sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+            updateDots();
+        }
+
+        function updateDots() {
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            goToSlide(currentSlide);
+        }
+
+        // Auto-slide every 3 seconds
+        setInterval(nextSlide, 3000);
+    </script>
+
+</body>
+</html>
