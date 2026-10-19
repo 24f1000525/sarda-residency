@@ -1,187 +1,1071 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sharda Residency | 3 BHK Luxury Apartments Dhanbad</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Poppins:wght@300;400;600&display=swap');
-        .font-heading { font-family: 'Montserrat', sans-serif; }
-        body { font-family: 'Poppins', sans-serif; }
-        
-        .slider-container {
-            position: relative;
-            overflow: hidden;
-            width: 500px;
-        }
-        .slider-wrapper {
-            display: flex;
-            transition: transform 0.15s ease-in-out;
-        }
-        .slide {
-            min-width: 100%;
-            flex-shrink: 0;
-            height: 600px;
-            
-        }
-        .slider-dots {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 8px;
-            z-index: 10;
-        }
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.5);
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-        .dot.active {
-            background: #d97706;
-            width: 24px;
-            border-radius: 5px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Note — Just For You</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --amber: #e8b86d;
+      --amber-dim: #c49a4f;
+      --ivory: #f2ede6;
+      --slate: #0d1117;
+      --slate2: #161b22;
+      --slate3: #21262d;
+      --gray: rgba(255, 255, 255, 0.55);
+      --gray-dim: rgba(255, 255, 255, 0.25);
+      --line: rgba(255, 255, 255, 0.08);
+    }
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--ivory);
+    }
+
+    /* ─── BACKGROUND ─────────────────────────── */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: #0a0d12;
+    }
+
+    /* Subtle grid */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Noise texture */
+    .noise {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    /* Glowing orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 1;
+      animation: orbDrift var(--d, 18s) ease-in-out infinite var(--del, 0s) alternate;
+    }
+
+    @keyframes orbDrift {
+      from {
+        transform: translate(0, 0);
+      }
+
+      to {
+        transform: translate(var(--tx, 20px), var(--ty, -20px));
+      }
+    }
+
+    /* Floating dots */
+    .dot-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 2;
+      width: var(--sz, 2px);
+      height: var(--sz, 2px);
+      border-radius: 50%;
+      background: var(--amber);
+      opacity: 0;
+      animation: dotRise var(--d, 12s) ease-in-out infinite var(--del, 0s);
+    }
+
+    @keyframes dotRise {
+      0% {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.6;
+      }
+
+      90% {
+        opacity: 0.2;
+      }
+
+      100% {
+        transform: translateY(-5vh);
+        opacity: 0;
+      }
+    }
+
+    /* ─── SCREENS ──────────────────────────────── */
+    .screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+    }
+
+    /* ─── CARD ─────────────────────────────────── */
+    .card {
+      background: rgba(22, 27, 34, 0.85);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 56px 52px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+      animation: cardEnter 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* top accent line on card */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--amber) 40%, var(--amber-dim) 60%, transparent 100%);
+      opacity: 0.7;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ─── TYPOGRAPHY ───────────────────────────── */
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--amber);
+      opacity: 0.8;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow::before {
+      content: '— ';
+    }
+
+    .eyebrow::after {
+      content: ' —';
+    }
+
+    h1,
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.4rem;
+      line-height: 1.15;
+      color: var(--ivory);
+      margin-bottom: 10px;
+      font-weight: 400;
+    }
+
+    .sub {
+      font-size: 0.82rem;
+      color: var(--gray-dim);
+      letter-spacing: 0.4px;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
+
+    /* ─── HORIZONTAL RULE ──────────────────────── */
+    .hr {
+      width: 100%;
+      height: 1px;
+      background: var(--line);
+      margin: 28px 0;
+      position: relative;
+    }
+
+    .hr::after {
+      content: '◆';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 7px;
+      color: var(--amber);
+      opacity: 0.6;
+      background: rgba(22, 27, 34, 0.85);
+      padding: 0 8px;
+    }
+
+    /* ─── PASSWORD SCREEN ──────────────────────── */
+    .lock-wrap {
+      margin: 0 auto 32px;
+      width: 72px;
+      height: 72px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Rotating square frame */
+    .lock-frame {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(232, 184, 109, 0.4);
+      transform: rotate(45deg);
+      animation: frameSpin 8s linear infinite;
+    }
+
+    @keyframes frameSpin {
+      to {
+        transform: rotate(405deg);
+      }
+    }
+
+    .lock-frame::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(232, 184, 109, 0.15);
+    }
+
+    .lock-symbol {
+      font-size: 26px;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 0 8px rgba(232, 184, 109, 0.5));
+      animation: symbolGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes symbolGlow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 6px rgba(232, 184, 109, 0.4));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 16px rgba(232, 184, 109, 0.8));
+      }
+    }
+
+    /* ─── INPUT ────────────────────────────────── */
+    .field-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gray-dim);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .input-row {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .input-row input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      padding: 14px 48px 14px 16px;
+      color: var(--ivory);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 4px;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+    }
+
+    .input-row input::placeholder {
+      color: rgba(255, 255, 255, 0.2);
+      letter-spacing: 1px;
+      font-size: 0.78rem;
+    }
+
+    .input-row input:focus {
+      border-color: rgba(232, 184, 109, 0.6);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 3px rgba(232, 184, 109, 0.08), 0 0 20px rgba(232, 184, 109, 0.06);
+    }
+
+    .eye-btn {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--gray-dim);
+      font-size: 14px;
+      font-family: 'Space Mono', monospace;
+      transition: color 0.2s;
+      letter-spacing: 0;
+    }
+
+    .eye-btn:hover {
+      color: var(--amber);
+    }
+
+    .err-msg {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: #e05c6a;
+      min-height: 16px;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+      animation: none;
+    }
+
+    @keyframes errShake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-6px);
+      }
+
+      75% {
+        transform: translateX(6px);
+      }
+    }
+
+    /* ─── BUTTON ───────────────────────────────── */
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: 1px solid rgba(232, 184, 109, 0.4);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--amber);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--amber);
+      transform: translateY(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn:hover {
+      color: #0a0d12;
+    }
+
+    .btn:hover::before {
+      transform: translateY(0);
+    }
+
+    .hint {
+      font-size: 0.68rem;
+      color: var(--gray-dim);
+      text-align: center;
+      margin-top: 20px;
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      opacity: 0.6;
+    }
+
+    /* ─── PROGRESS ─────────────────────────────── */
+    .progress {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 32px;
+    }
+
+    .progress-node {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 184, 109, 0.4);
+      background: transparent;
+      transition: all 0.4s;
+    }
+
+    .progress-node.on {
+      background: var(--amber);
+      border-color: var(--amber);
+      box-shadow: 0 0 8px rgba(232, 184, 109, 0.5);
+    }
+
+    .progress-line {
+      width: 28px;
+      height: 1px;
+      background: rgba(232, 184, 109, 0.15);
+    }
+
+    /* ─── CONFESSION SCREEN ────────────────────── */
+    .wide-card {
+      max-width: 620px;
+      padding: 52px 56px;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .letter-header {
+      margin-bottom: 28px;
+    }
+
+    .letter-meta {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .meta-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      color: var(--gray-dim);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 5px 12px;
+      text-transform: uppercase;
+    }
+
+    .meta-tag span {
+      color: var(--amber);
+    }
+
+    .letter-body-wrap {
+      border-left: 1px solid rgba(232, 184, 109, 0.25);
+      padding-left: 24px;
+      margin-bottom: 32px;
+    }
+
+    .letter-para {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem;
+      line-height: 1.95;
+      color: rgba(242, 237, 230, 0.78);
+      font-style: italic;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .letter-para:nth-child(1) {
+      animation-delay: 0.1s;
+    }
+
+    .letter-para:nth-child(2) {
+      animation-delay: 0.35s;
+    }
+
+    .letter-para:nth-child(3) {
+      animation-delay: 0.6s;
+    }
+
+    .letter-para:nth-child(4) {
+      animation-delay: 0.85s;
+    }
+
+    .letter-para:nth-child(5) {
+      animation-delay: 1.1s;
+    }
+
+    .letter-para:nth-child(6) {
+      animation-delay: 1.35s;
+    }
+
+    .letter-para:nth-child(7) {
+      animation-delay: 1.6s;
+    }
+
+    .letter-para:nth-child(8) {
+      animation-delay: 1.85s;
+    }
+
+    .letter-para:nth-child(9) {
+      animation-delay: 2.1s;
+    }
+
+    .letter-para:nth-child(10) {
+      animation-delay: 2.35s;
+    }
+
+    .letter-para:nth-child(11) {
+      animation-delay: 2.6s;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .accent {
+      color: var(--amber);
+      font-style: normal;
+    }
+
+    .muted {
+      color: rgba(242, 237, 230, 0.5);
+    }
+
+    .sig {
+      text-align: right;
+      margin-top: 16px;
+    }
+
+    .sig-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .sig-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: var(--gray-dim);
+      text-transform: uppercase;
+    }
+
+    /* ─── RESPONSE SCREEN ──────────────────────── */
+    .resp-card {
+      max-width: 540px;
+    }
+
+    .resp-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .r-btn {
+      padding: 16px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ivory);
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .r-btn .r-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--amber);
+      opacity: 0.6;
+      flex-shrink: 0;
+      width: 16px;
+    }
+
+    .r-btn .r-text small {
+      display: block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.76rem;
+      font-style: normal;
+      color: var(--gray-dim);
+      margin-top: 2px;
+    }
+
+    .r-btn:hover {
+      border-color: rgba(232, 184, 109, 0.4);
+      background: rgba(232, 184, 109, 0.05);
+      transform: translateX(4px);
+    }
+
+    .r-btn.picked {
+      border-color: var(--amber);
+      background: rgba(232, 184, 109, 0.08);
+    }
+
+    /* ─── FINAL SCREEN ─────────────────────────── */
+    .final-card {
+      max-width: 480px;
+      text-align: center;
+    }
+
+    .final-glyph {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.5rem;
+      color: var(--amber);
+      display: block;
+      margin-bottom: 16px;
+      animation: glyphIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    @keyframes glyphIn {
+      from {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .final-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--ivory);
+      margin-bottom: 14px;
+      font-weight: 400;
+    }
+
+    .final-body {
+      font-family: 'DM Serif Display', serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--gray);
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    /* ─── CANVAS ───────────────────────────────── */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ─── SCROLL ───────────────────────────────── */
+    ::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(232, 184, 109, 0.3);
+      border-radius: 2px;
+    }
+  </style>
 </head>
-<body class="bg-gray-50 text-slate-900">
 
-    <div class="bg-slate-900 text-white py-2 px-6 text-xs md:text-sm flex flex-col md:flex-row justify-between items-center border-b border-amber-500">
-        <p>📍 Near JP Hospital, Kolakusma, Baliyapur Road, Dhanbad - 826001</p>
-        <p class="font-bold tracking-widest">📞 8877888777 | 8892461632 | 7766913611</p>
+<body>
+
+  <div class="bg"></div>
+  <div class="grid-overlay"></div>
+  <div class="noise"></div>
+
+  <!-- Orbs -->
+  <div class="orb"
+    style="width:600px;height:600px;left:-200px;top:-150px;background:radial-gradient(circle,rgba(232,184,109,0.07),transparent);--d:20s;--tx:40px;--ty:20px;">
+  </div>
+  <div class="orb"
+    style="width:500px;height:500px;right:-100px;bottom:-100px;background:radial-gradient(circle,rgba(60,100,200,0.07),transparent);--d:16s;--del:3s;--tx:-30px;--ty:-40px;">
+  </div>
+  <div class="orb"
+    style="width:350px;height:350px;left:45%;top:30%;background:radial-gradient(circle,rgba(130,80,180,0.05),transparent);--d:13s;--del:6s;--tx:20px;--ty:30px;">
+  </div>
+
+  <!-- Rising dots -->
+  <div id="dot-layer"></div>
+
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- ═══════════════════════════════════════
+     SCREEN 1 — PASSWORD
+═══════════════════════════════════════ -->
+  <div class="screen" id="screen-pw">
+    <div class="card">
+
+      <div class="lock-wrap">
+        <div class="lock-frame"></div>
+        <span class="lock-symbol">⬡</span>
+      </div>
+
+      <p class="eyebrow" style="text-align:center;">Restricted Access</p>
+      <h1 style="text-align:center; font-size:2.1rem;">A Note.<br>Just For You.</h1>
+      <p class="sub" style="text-align:center; margin-top:8px;">Something honest is waiting on the other side.</p>
+
+      <div class="hr"></div>
+
+      <label class="field-label" for="pw-input">Access Code</label>
+      <div class="input-row">
+        <input type="password" id="pw-input" placeholder="enter passphrase" autocomplete="off" />
+        <button class="eye-btn" id="pw-eye">show</button>
+      </div>
+      <p class="err-msg" id="pw-err"></p>
+
+      <button class="btn" id="pw-btn"><span>Unlock →</span></button>
+
+      <p class="hint">hint: what I call you.</p>
+
+      <div class="progress" style="margin-top:28px;">
+        <div class="progress-node on"></div>
+        <div class="progress-line"></div>
+        <div class="progress-node"></div>
+        <div class="progress-line"></div>
+        <div class="progress-node"></div>
+      </div>
     </div>
+  </div>
 
-    <nav class="bg-white/90 backdrop-blur-md sticky top-0 z-50 p-4 shadow-sm">
-        <div class="container mx-auto flex justify-between items-center">
-            <div>
-                <h1 class="font-heading text-xl md:text-2xl font-bold text-slate-800">SHARDA RESIDENCY</h1>
-                <p class="text-amber-600 text-[10px] font-bold uppercase tracking-widest">Maa Sharda and Sons</p>
-            </div>
-            <div class="hidden md:flex gap-4">
-                <span class="bg-green-100 text-green-700 px-3 py-1 rounded text-[10px] font-bold border border-green-200">RERA APPROVED</span>
-                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded text-[10px] font-bold border border-blue-200">CNT FREE</span>
-            </div>
-        </div>
-    </nav>
+  <!-- ═══════════════════════════════════════
+     SCREEN 2 — CONFESSION
+═══════════════════════════════════════ -->
+  <div class="screen hidden" id="screen-letter">
+    <div class="card wide-card">
 
-    <section class="py-16 px-6 container mx-auto grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-            <span class="bg-amber-100 text-amber-700 px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Premium 3 BHK Units</span>
-            <h2 class="font-heading text-4xl md:text-6xl font-bold leading-tight mb-6 text-slate-900">
-                Premium Sapne, <br><span class="text-amber-600 italic text-3xl md:text-5xl">Daam Apne</span>
-            </h2>
-            <p class="text-slate-600 text-lg mb-8">
-                Discover spacious 3 BHK living at <strong>Kolakusma, Baliyapur Road</strong>. A perfect blend of comfort, style, and high-quality construction.
-            </p>
-            <div class="flex flex-wrap gap-4">
-                <a href="tel:8892461632,8877888776" class="bg-slate-900 text-white px-8 py-4 rounded font-bold shadow-lg hover:bg-amber-600 transition">Call for Pricing</a>
-                <a href="https://maps.app.goo.gl/S4ftoFV2QNoxtEMx9?g_st=iw" class="border-2 border-slate-900 px-8 py-4 rounded font-bold hover:bg-slate-100 transition">View Location</a>
-            </div>
-        </div>
-        <div class="relative slider-container rounded-2xl shadow-2xl border-4 border-white overflow-hidden">
-            <div class="slider-wrapper" id="sliderWrapper">
-                <div class="slide">
-                    <img src="img1.jpeg" alt="Sharda Residency View 1" class="w-full h-full object-cover">
-                </div>
-                <div class="slide">
-                    <img src="img 2.jpeg" alt="Sharda Residency View 2" class="w-full h-full object-cover">
-                </div>
-                <div class="slide">
-                    <img src="img3.jpeg" alt="Sharda Residency View 3" class="w-full h-full object-cover">
-                </div>
-            </div>
-            <div class="slider-dots" id="sliderDots"></div>
-        </div>
-    </section>
+      <div class="letter-header">
+        <p class="eyebrow">Personal — Confidential</p>
+        <h2 style="font-size:2rem; margin-bottom:4px;">Dear Hero,</h2>
+      </div>
 
-    <section id="location" class="bg-white py-20 border-t border-gray-100">
-        <div class="container mx-auto px-6">
-            <div class="grid md:grid-cols-2 gap-12">
-                <div class="space-y-8">
-                    <h3 class="font-heading text-3xl font-bold">Project Details</h3>
-                    <div class="bg-gray-50 p-6 rounded-xl border-l-4 border-amber-500">
-                        <p class="font-bold text-slate-800 uppercase text-xs tracking-widest mb-2">Primary Location</p>
-                        <p class="text-lg">Near JP Hospital, Kolakusma,</p>
-                        <p class="text-lg">Baliyapur Road, Dhanbad - 826001</p>
-                    </div>
-                    
-                    <div class="bg-slate-900 text-white p-6 rounded-xl relative overflow-hidden">
-                        <div class="absolute top-0 right-0 bg-amber-500 text-black px-3 py-1 text-[10px] font-bold">ANNOUNCEMENT</div>
-                        <p class="font-bold text-amber-500 uppercase text-xs tracking-widest mb-2">Upcoming Project</p>
-                        <p class="text-lg">Stay tuned for our next landmark development <br><strong>Near Asharfi Hospital, Dhanbad</strong>.</p>
-                    </div>
-                </div>
+      <div class="letter-meta">
+        <span class="meta-tag">From <span>An Engineer</span></span>
+        <span class="meta-tag">To <span>A Doctor</span></span>
+        <span class="meta-tag">Since <span>Class 7</span></span>
+      </div>
 
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="p-6 border border-gray-100 rounded-xl text-center shadow-sm">
-                        <p class="text-3xl mb-2">🏠</p>
-                        <p class="font-bold">3 BHK</p>
-                        <p class="text-xs text-slate-500">Spacious Layouts</p>
-                    </div>
-                    <div class="p-6 border border-gray-100 rounded-xl text-center shadow-sm">
-                        <p class="text-3xl mb-2">📜</p>
-                        <p class="font-bold">RERA</p>
-                        <p class="text-xs text-slate-500">Government Approved</p>
-                    </div>
-                    <div class="p-6 border border-gray-100 rounded-xl text-center shadow-sm">
-                        <p class="text-3xl mb-2">🛡️</p>
-                        <p class="font-bold">CNT Free</p>
-                        <p class="text-xs text-slate-500">Hassle-free Title</p>
-                    </div>
-                    <div class="p-6 border border-gray-100 rounded-xl text-center shadow-sm">
-                        <p class="text-3xl mb-2">🏢</p>
-                        <p class="font-bold">Unit I & II</p>
-                        <p class="text-xs text-slate-500">Modern Architecture</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+      <div class="letter-body-wrap">
 
-    <footer class="bg-slate-900 text-slate-500 py-10 text-center text-sm border-t border-slate-800">
-        <p class="mb-2">Developed by <strong>Maa Sharda and Sons</strong></p>
-        <p>Office: Shyam Sadan, Saket Vihar, Dhanbad</p>
-    </footer>
+        <p class="letter-para">Ye abhi ki baat nahi hai. <span class="accent">Y baat class 7 se hi shuru hui.</span>
+          Mujhe uss waqt ki bohot saari baatein yaad hain — jaise ki tumhe chocolate mein <span class="accent">Kit Kat
+            pasand hai</span>, yeh maine Facebook pe baat karte waqt pucha tha. Us waqt tumhe paneer bohot pasand tha.
+          Maine tumse ek baar time shoe ke liye bola tha — tumne ek <span class="accent">Puma ka blue color ka
+            shoe</span> bheja tha, kareeb 2000 ka. Us waqt main le nahi sakta tha, lekin jab khud kamane laga to bohot
+          dhunda usse.</p>
 
-    <script>
-        const sliderWrapper = document.getElementById('sliderWrapper');
-        const sliderDots = document.getElementById('sliderDots');
-        const slides = document.querySelectorAll('.slide');
-        let currentSlide = 0;
+        <p class="letter-para">Ek baar maine tumse pucha tha ki tumhe <span class="muted">kis type ka ladka pasand
+            hai.</span> Tumne kaha tha — aisa jiske paas bohot paisa ho. fr maine socha ki ab paise kamane ke bad hi
+          aaunga. Tumhare saath bitaya hua har waqt aaj bhi fresh
+          lagta hai mere dimag mein. <span class="accent">Cricket khelne se lekar chat pe jo bhi baat karte the — sab
+            yaad hai.</span> Uncle ke saath waala woh last cricket match bhi. Us waqt tumhari mummy ka number bhi yaad
+          tha mujhe.</p>
 
-        // Create dots
-        slides.forEach((_, index) => {
-            const dot = document.createElement('div');
-            dot.className = `dot ${index === 0 ? 'active' : ''}`;
-            dot.onclick = () => goToSlide(index);
-            sliderDots.appendChild(dot);
+        <p class="letter-para">Us waqt mujhe samajh nahi aata tha yeh sab kya hota hai — aur na hi himmat thi ki bata
+          sakun what I feel. <span class="accent">Kyunki losing you is sabse bada fear for me.</span> Phir zindagi
+          badli, main class 10 mein aaya, tution mein ek ladki mili jo bohot sad rehti thi. Ussey 2 saal tak yakeen
+          dilaya ki main kitna pyaar karta hoon. Phir woh haan boli — <span class="muted">lekin kya faida.</span> Mujhe
+          yakeen dilaake nahi rehna. Main tumhare saath aisa nahi chahta.</p>
+
+        <p class="letter-para">Main chahta hoon <span class="accent">tum hamesha mere saath raho.</span> Tum 2 saal ki
+          jagah 10 saal lo — lekin hamesha mere saath raho. Main nahi chahta ki tumhe kabhi kho doon. Yeh sab shuru hua
+          jab main sach mein uske liye kuch feel nahi kar raha tha. Shuru mein mujhe samajh nahi aaya ki yeh sab wapas
+          chahiye ya nahi. Maine bohot lada Bhagwan se — roya unke saamne. Woh nahi maane, lekin mujhe yakeen dila te
+          rahe. <span class="accent">Itne saare coincidences hue ki main believe karta hoon — you are the one.</span>
+        </p>
+
+        <p class="letter-para">Maine accept kiya. Aur tumhe feel karaane se pehle mujhe khud feel karna tha. Shuruaat
+          mein laga ki sirf attachment hoga — <span class="muted">kuch waqt ke liye.</span> Lekin aisa nahi tha. Jo
+          cheezein hone lagin, agar main bataaun to koi believe nahi karega — <span class="accent">main khud nahi kar pa
+            raha tha.</span></p>
+
+        <p class="letter-para">Main jaanta hoon humara field alag hai. Lekin <span class="accent">tum saath do to hum
+            dono milke har cheez figure out kar sakte hain.</span> Mujhe tumhare saath jeena hai. Khud ko grow karna
+          hai. Tumko grow hote dekhna hai. Tumko apna dream poora karte dekhna hai. Humein milke apna dream poora karna
+          hai.</p>
+
+        <p class="letter-para">Mujhe daily baat nahi chahiye — <span class="accent">I respect your time
+            completely.</span> Bas itna chahta hoon — agar tum 5 minute bhi do, toh sirf mujhe do. Jo bhi kar raha tha,
+          bas mere se ho raha tha — kyunki main wahi chahta tha. <span class="accent">Mujhe tumhare saath poori zindagi
+            bitaani hai.</span> Jhagda karna hai, gussa karana hai — bohot kuch karna hai.</p>
+
+        <p class="letter-para">Practically cheezein abhi possible nahi dikhti hongi — lekin <span class="accent">believe
+            karo mujhpe. Believe karo Mahadev pe.</span> Woh saath hain, aur woh har raasta banaaenge — agar tum saath
+          do to. Mujhe itna courage nahi tha ki confess kar sakun. Pehli baar maine Durga Mata ka poora path kiya — usi
+          mein mujhe courage mila ki <span class="accent">mujhe bata dena chahiye.</span></p>
+
+        <p class="letter-para"><span class="accent">I really want you for my entire life.</span> Main ready hoon tumhari
+          har baat maanne ke liye. Tumhari baat sunke bhi khushi milti hai mujhe. Bas tumhara saath chahiye — us believe
+          ke saath ki hum dono milke har problem ka solution nikaal sakte hain. Aur main hamesha tumhare saath hoon.
+          Maine tumhe hamesha wahi kaha hai jo sach tha — chahe scholarship wali baat ho ya kuch aur.</p>
+
+        <p class="letter-para">Aur ek baat — <span class="accent">mujhe sab yaad hai.</span> Tum pichli baar kis trauma
+          se gujare ho. Tumhe dawaai leni padti thi — <span class="muted">woh sab yaad hai mujhe.</span> Lekin believe
+          karo — <span class="accent">yeh sab dobara nahi hoga.</span> Main tumhe khush rehna sikhaaunga, aur tumse
+          sikhuga bhi. Dono milke macha denge yaar. Log waada karte hain — <span class="accent">main yakeen dilaata
+            hoon.</span> Har problem mein saath rahunga. Mujhe khush rehna hai, aur tumhe khush rakhna hai — mujhe tumhe
+          samjhna h har chij jo tumhe pasand h wo krna h tum mjk m v kuch bol do to mujhe wo krna h ek bar tum insta p
+          bol die ki tumhare pati ke pass private jet hoga mujhe ab private jet chaiye pta nhi kaise mgr mai chah liya
+          to le kr rahunga itna bharosha h khud p ar bs tumse yhi chahta hu tum mere p bharosha kro koi ar kre ya na kre
+          tum kro bs itna chaiye tumse. .</p>
+
+        <p class="letter-para" style="font-style:normal; letter-spacing:0.3px;"><span class="accent"
+            style="font-family:'DM Sans',sans-serif; font-style:normal; font-size:1.05rem; font-weight:500;">Main
+            ab tumhara dost nahi hoon... This is just drop of feeling that I feel for you because I can't express in
+            words.</span></p>
+
+      </div>
+
+      <div class="sig">
+        <span class="sig-name">— Believe</span>
+        <span class="sig-sub">with honest heart & steady hands</span>
+      </div>
+
+      <div class="hr"></div>
+
+      <button class="btn" onclick="showScreen('screen-letter','screen-response')"><span>Your Response →</span></button>
+
+      <div class="progress" style="margin-top:28px;">
+        <div class="progress-node"></div>
+        <div class="progress-line"></div>
+        <div class="progress-node on"></div>
+        <div class="progress-line"></div>
+        <div class="progress-node"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+     SCREEN 3 — RESPONSE
+═══════════════════════════════════════ -->
+  <div class="screen hidden" id="screen-response">
+    <div class="card resp-card">
+      <p class="eyebrow" style="text-align:center;">Honest Reaction</p>
+      <h2 style="font-size:1.9rem;">What do you Want?</h2>
+      <p class="sub" style="margin-top:4px; margin-bottom:0;">No filter needed.</p>
+
+      <div class="resp-options">
+        <button class="r-btn" onclick="pick(this,'tender')">
+          <span class="r-num">01</span>
+          <span class="r-text">Yes I want you forever.
+            <small>I'll always be with you.</small>
+          </span>
+        </button>
+        <button class="r-btn" onclick="pick(this,'smile')">
+          <span class="r-num">02</span>
+          <span class="r-text">I'm smiling.
+            <small>I'll always be with you.</small>
+          </span>
+        </button>
+        <button class="r-btn" onclick="pick(this,'think')">
+          <span class="r-num">03</span>
+          <span class="r-text">I am ready to start.
+            <small>I'll always be with you.</small>
+          </span>
+        </button>
+        <button class="r-btn" onclick="pick(this,'mutual')">
+          <span class="r-num">04</span>
+          <span class="r-text">I feel the same way.
+            <small>I'll always be with you.</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="progress" style="margin-top:32px;">
+        <div class="progress-node"></div>
+        <div class="progress-line"></div>
+        <div class="progress-node"></div>
+        <div class="progress-line"></div>
+        <div class="progress-node on"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+     SCREEN 4 — FINAL
+═══════════════════════════════════════ -->
+  <div class="screen hidden" id="screen-final">
+    <div class="card final-card">
+      <span class="final-glyph" id="f-glyph">◈</span>
+      <h2 class="final-title" id="f-title">Noted.</h2>
+      <p class="final-body" id="f-body">Whatever this turns into, it starts with two honest people — and that's already
+        more than most.</p>
+      <div class="hr"></div>
+      <p
+        style="font-family:'Space Mono',monospace; font-size:0.6rem; letter-spacing:3px; color:var(--gray-dim); text-transform:uppercase; margin-bottom:24px;">
+        end of transmission</p>
+      <button class="btn" style="width:auto; padding:12px 28px; display:inline-block;" onclick="restart()"><span>← Start
+          Over</span></button>
+    </div>
+  </div>
+
+  <script>
+    /* ── Rising dots ───────────────────────── */
+    const dl = document.getElementById('dot-layer');
+    for (let i = 0; i < 30; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot-particle';
+      const sz = (Math.random() * 2 + 1).toFixed(1) + 'px';
+      d.style.cssText = `left:${Math.random() * 100}%;--sz:${sz};--d:${10 + Math.random() * 10}s;--del:${Math.random() * 12}s;`;
+      dl.appendChild(d);
+    }
+
+    /* ── Password ──────────────────────────── */
+    const PASSWORD = 'hero'; // ← change here
+    const pwInput = document.getElementById('pw-input');
+    const pwErr = document.getElementById('pw-err');
+    const pwEye = document.getElementById('pw-eye');
+    let showing = false;
+
+    pwEye.addEventListener('click', () => {
+      showing = !showing;
+      pwInput.type = showing ? 'text' : 'password';
+      pwEye.textContent = showing ? 'hide' : 'show';
+    });
+
+    pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+    document.getElementById('pw-btn').addEventListener('click', unlock);
+
+    function unlock() {
+      if (pwInput.value.trim() === PASSWORD) {
+        showScreen('screen-pw', 'screen-letter');
+      } else {
+        pwErr.textContent = 'incorrect passphrase.';
+        pwErr.style.animation = 'none';
+        void pwErr.offsetWidth;
+        pwErr.style.animation = 'errShake 0.35s ease';
+        pwInput.value = ''; pwInput.focus();
+        setTimeout(() => pwErr.textContent = '', 2000);
+      }
+    }
+
+    /* ── Screen transitions ────────────────── */
+    function showScreen(from, to) {
+      document.getElementById(from).classList.add('hidden');
+      setTimeout(() => document.getElementById(to).classList.remove('hidden'), 300);
+    }
+
+    /* ── Response data ─────────────────────── */
+    const data = {
+      tender: { glyph: '◇', title: 'That means a lot.', body: 'He has rehearsed this more times than he\'d admit. Seeing it land well — that\'s everything. Take all the time you need. No rush, just honesty.' },
+      smile: { glyph: '◈', title: 'That smile is yours.', body: 'Engineers overthink everything — except the things that matter most. Those, they feel. And when they say it, they mean every word.' },
+      think: { glyph: '△', title: 'Fair. Think it through.', body: 'Between long shifts and everything you carry, taking a moment is reasonable. He\'ll be here when you\'re ready. No expiry on this one.' },
+      mutual: { glyph: '✦', title: 'He had a feeling.', body: 'Two people who both almost said it first — that\'s a good story. Here\'s to whatever chapter comes next. It\'s going to be interesting.' }
+    };
+
+    function pick(btn, key) {
+      document.querySelectorAll('.r-btn').forEach(b => b.classList.remove('picked'));
+      btn.classList.add('picked');
+      setTimeout(() => {
+        const d = data[key];
+        document.getElementById('f-glyph').textContent = d.glyph;
+        document.getElementById('f-title').textContent = d.title;
+        document.getElementById('f-body').textContent = d.body;
+        showScreen('screen-response', 'screen-final');
+        if (key === 'mutual') burst();
+      }, 500);
+    }
+
+    function restart() {
+      pwInput.value = '';
+      showScreen('screen-final', 'screen-pw');
+    }
+
+    /* ── Canvas burst ──────────────────────── */
+    const cv = document.getElementById('fx-canvas');
+    const ctx = cv.getContext('2d');
+    cv.width = window.innerWidth;
+    cv.height = window.innerHeight;
+    window.addEventListener('resize', () => { cv.width = window.innerWidth; cv.height = window.innerHeight; });
+
+    let pts = [], raf;
+
+    function burst() {
+      cancelAnimationFrame(raf);
+      pts = [];
+      const cx = cv.width / 2, cy = cv.height / 2;
+      for (let i = 0; i < 120; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4 + 1;
+        pts.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - Math.random() * 2,
+          life: 1,
+          decay: Math.random() * 0.012 + 0.006,
+          r: Math.random() * 2.5 + 0.5,
+          color: Math.random() < 0.7 ? '#e8b86d' : '#f2ede6'
         });
+      }
+      drawBurst();
+    }
 
-        function goToSlide(index) {
-            currentSlide = index;
-            sliderWrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
-            updateDots();
-        }
-
-        function updateDots() {
-            document.querySelectorAll('.dot').forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentSlide);
-            });
-        }
-
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % slides.length;
-            goToSlide(currentSlide);
-        }
-
-        // Auto-slide every 3 seconds
-        setInterval(nextSlide, 3000);
-    </script>
-
+    function drawBurst() {
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      let alive = false;
+      pts.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life -= p.decay;
+        if (p.life > 0) { alive = true; }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if (alive) raf = requestAnimationFrame(drawBurst);
+      else ctx.clearRect(0, 0, cv.width, cv.height);
+    }
+  </script>
 </body>
+
 </html>
